@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equador: La Tri 2026 | Um País, Quatro Mundos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+    --ecuador-yellow: #FFDD00;
+    --ecuador-blue: #0033A0;
+    --ecuador-red: #ED1C24;
+    --andes-earth: #7D4F39;
+    --amazon-green: #1A4314;
+    --quito-gold: #D4AF37;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    background: #fdfdfd;
+}
+
+/* --- Centralização Global --- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.section-padding { padding: 100px 0; }
+
+/* --- Menu Hamburguer Responsivo --- */
+.main-header {
+    background: rgba(0, 0, 0, 0.95);
+    color: #fff;
+    padding: 1rem 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-links { display: flex; list-style: none; gap: 20px; align-items: center; }
+.nav-links a { color: white; text-decoration: none; font-weight: bold; font-size: 0.85rem; }
+.btn-surprise { background: var(--quito-gold); color: #000 !important; padding: 8px 15px; border-radius: 5px; }
+
+.menu-toggle, .menu-icon { display: none; }
+
+@media (max-width: 768px) {
+    .menu-icon { display: block; color: white; cursor: pointer; font-size: 1.5rem; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #000;
+        padding: 30px 0;
+        gap: 25px;
+    }
+    .menu-toggle:checked ~ .nav-links { display: flex; }
+}
+
+/* --- HERO SECTION (Ajustada) --- */
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('images/andes-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding-top: 80px;
+}
+
+.hero-inner {
+    gap: 25px; /* Espaçamento entre os elementos */
+}
+
+.main-logo { width: clamp(80px, 15vw, 130px); }
+
+.hero-title {
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
+    font-weight: 800;
+    max-width: 900px;
+    line-height: 1.1;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    opacity: 0.9;
+}
+
+.cta-button {
+    background: var(--ecuador-yellow);
+    color: black;
+    padding: 18px 40px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: 0.3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+.cta-button:hover { transform: scale(1.05); background: #fff; }
+
+/* --- O TIME --- */
+.coach-badge { background: #f0f0f0; padding: 10px 30px; border-radius: 50px; margin-bottom: 50px; }
+.players-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; width: 100%; }
+.player-card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); }
+.gold-border { border-top: 8px solid var(--quito-gold); }
+.player-card img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+
+/* --- SÍMBOLOS --- */
+.sun-icon { font-size: 5rem; color: var(--quito-gold); animation: spin 25s linear infinite; margin-bottom: 25px; }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+
+.chakana-symbol {
+    width: 65px; height: 65px; background: var(--ecuador-blue);
+    position: relative; margin: 40px auto;
+}
+.chakana-symbol::before {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%; background: inherit; transform: rotate(90deg);
+}
+
+/* --- GEOGRAFIA E BRASÃO --- */
+.national-crest { width: clamp(120px, 20vw, 180px); margin-bottom: 40px; }
+.geo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; width: 100%; }
+.bg-terroso { background: var(--andes-earth); color: white; }
+.bg-deep-green { background: var(--amazon-green); color: white; }
+
+/* --- FOOTER --- */
+footer input { padding: 12px 20px; border-radius: 25px; border: 1px solid #ddd; width: 250px; margin-bottom: 10px; }
+footer button { padding: 12px 30px; border-radius: 25px; background: var(--ecuador-blue); color: white; border: none; cursor: pointer; }
+    
+    /* --- Estilos da Galeria Mosaico --- */
+.gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 15px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.4s ease;
+    cursor: pointer;
+}
+
+/* Tamanhos Especiais para o Efeito Mosaico */
+.gallery-item.large { grid-row: span 2; grid-column: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    z-index: 5;
+}
+
+/* Overlay com Nome ao Passar o Mouse */
+.overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .overlay { opacity: 1; }
+
+.overlay span {
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid white;
+    padding: 10px 20px;
+}
+
+/* --- Responsividade da Galeria --- */
+@media (max-width: 992px) {
+    .gallery-mosaic {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .gallery-mosaic {
+        display: flex;
+        flex-direction: column;
+    }
+    .gallery-item {
+        height: 250px;
+    }
+}
+
+/* Re-garantia de centralização do Hero corrigido anteriormente */
+.hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    text-align: center;
+}
+/* --- Estilos da Seção Fanesca --- */
+.fanesca-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin-top: 50px;
+    text-align: left;
+}
+
+.fanesca-image {
+    flex: 1;
+    position: relative;
+}
+
+.fanesca-image img {
+    width: 100%;
+    border-radius: 50%; /* Prato circular */
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    border: 10px solid #fff;
+}
+
+.fanesca-label {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: var(--ecuador-red);
+    color: white;
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.fanesca-info {
+    flex: 1;
+}
+
+.fanesca-info h3 {
+    color: var(--andes-earth);
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.grains-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    list-style: none;
+    margin-top: 25px;
+}
+
+.grains-list li {
+    background: #f9f9f9;
+    padding: 8px 15px;
+    border-left: 4px solid var(--ecuador-yellow);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.grains-list li span {
+    font-weight: bold;
+    color: var(--ecuador-blue);
+}
+
+/* Responsividade Fanesca */
+@media (max-width: 900px) {
+    .fanesca-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .grains-list {
+        text-align: left;
+    }
+}
+
+/* --- Resto do CSS Mantido e Centralizado --- */
+:root {
+    --ecuador-yellow: #FFDD00;
+    --ecuador-blue: #0033A0;
+    --ecuador-red: #ED1C24;
+    --andes-earth: #7D4F39;
+    --amazon-green: #1A4314;
+    --quito-gold: #D4AF37;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: 'Segoe UI', sans-serif; background: #fff; overflow-x: hidden; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Re-garantia da Centralização do Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/andes-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.hero-inner {
+    gap: 25px;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.2;
+}
+
+.cta-button {
+    background: var(--ecuador-yellow);
+    color: #000;
+    padding: 18px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* Símbolos e Mosaico (mantidos das versões anteriores) */
+/* ... (Incluir estilos de Sun-icon, Chakana e Gallery-mosaic) */
+
+#intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9999; /* Fica acima de tudo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+#intro-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Faz o vídeo ocupar a tela toda como cinema */
+}
+
+/* Classe para o efeito de saída */
+.fade-out {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1); /* Leve zoom ao sair */
+}
+/* --- Newsletter & Validação --- */
+.newsletter-icon {
+    font-size: 2.5rem;
+    color: var(--ecuador-blue);
+    margin-bottom: 15px;
+}
+
+.input-group {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#userEmail {
+    width: 100%;
+    padding: 15px 25px;
+    border-radius: 30px;
+    border: 2px solid #ddd;
+    outline: none;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+/* Estado de Erro no Input */
+#userEmail.invalid {
+    border-color: var(--ecuador-red);
+    background-color: #fff0f0;
+}
+
+/* Texto de Erro */
+.error-text {
+    color: var(--ecuador-red);
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: none; /* Escondido por padrão */
+    margin-top: 5px;
+}
+
+#btnSubmit {
+    padding: 15px 40px;
+    border-radius: 30px;
+    background: var(--ecuador-blue);
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnSubmit:hover {
+    background: #002266;
+    transform: translateY(-2px);
+}
+
+/* Mensagem de Sucesso Estilizada */
+.success-message {
+    display: none;
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid #2e7d32;
+    margin-top: 20px;
+    animation: fadeInUp 0.5s ease;
+}
+
+.success-message i { font-size: 2rem; margin-bottom: 10px; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+    </style>
+</head>
+<body>
+<div id="intro-overlay">
+    <video id="intro-video" autoplay muted playsinline>
+        <source src="video/intro-la-tri.mp4" type="video/mp4">
+        Seu navegador não suporta vídeos.
+    </video>
+</div>
+
+    <header class="main-header">
+        <nav class="nav-container">
+            <div class="logo">Equador <span>2026</span></div>
+            
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="menu-icon">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="surpresa.html" class="btn-surprise">Surpresa</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-inner">
+            <img src="images/escudo-equador.png" alt="Escudo FEF" class="main-logo">
+            <h1 class="hero-title">Um País, Quatro Mundos, Uma Só Batida</h1>
+            <p class="hero-subtitle">A força da Pachamama rumo ao Mundial.</p>
+            <div class="cta-wrapper">
+                <a href="#time" class="cta-button">Conheça a Seleção</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="time" class="section-padding">
+        <div class="container center-content">
+            <h2 class="section-title">A Força de "La Tri"</h2>
+            <div class="coach-badge">
+                <p>Técnico: <strong>Sebastián Beccacece</strong></p>
+                <p>Apelido: <strong>BKCC</strong></p>
+            </div>
+            
+            <div class="players-grid">
+                <article class="player-card gold-border">
+                    <img src="images/moises-caicedo.png" alt="Moisés Caicedo">
+                    <h3>Moisés Caicedo</h3>
+                    <div class="player-line"></div>
+                    <p>O Motor dos Andes</p>
+                </article>
+
+                <article class="player-card gold-border">
+                    <img src="images/piero-hincapie.png" alt="Piero Hincapié">
+                    <h3>Piero Hincapié</h3>
+                    <div class="player-line"></div>
+                    <p>A Muralha da Costa</p>
+                </article>
+
+                <article class="player-card gold-border">
+                    <img src="images/enner-valencia.png" alt="Enner Valencia">
+                    <h3>Enner Valencia</h3>
+                    <div class="player-line"></div>
+                    <p>O Capitão Histórico</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="bg-terroso section-padding">
+        <div class="container center-content">
+            <div class="sun-icon"><i class="fa-solid fa-sun"></i></div>
+            <h2>Trajetória Mundialista</h2>
+            <div class="history-box">
+                <h3>Melhor Campanha</h3>
+                <p>Oitavas de Final - Alemanha 2006</p>
+                <div class="divider"></div>
+                <h3>Momento Histórico</h3>
+                <p>A classificação heroica e a vitória contra a Polônia, unindo as quatro regiões sob o sol de Inti Raymi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sede" class="section-padding">
+        <div class="container center-content">
+            <div class="chakana-container">
+                <div class="chakana-symbol"></div>
+            </div>
+            <h2>Rumo a 2026</h2>
+            <div class="world-cup-info">
+                <p><strong>Grupo:</strong> A definir nas Eliminatórias</p>
+                <p><strong>Sedes:</strong> Estádios icônicos na América do Norte</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="geografia" class="bg-deep-green section-padding">
+        <div class="container center-content">
+            <img src="images/brasao-armas.png" alt="Brasão de Armas do Equador" class="national-crest">
+            <div class="geo-grid">
+                <div class="geo-item">
+                    <i class="fa-solid fa-city"></i>
+                    <h3>Quito</h3>
+                    <p>Capital (Andes)</p>
+                </div>
+                <div class="geo-item">
+                    <i class="fa-solid fa-language"></i>
+                    <h3>Idiomas</h3>
+                    <p>Espanhol e Kichwa</p>
+                </div>
+                <div class="geo-item">
+                    <i class="fa-solid fa-compass"></i>
+                    <h3>Latitude 0°</h3>
+                    <p>Mitad del Mundo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="cultura" class="section-padding">
+        <div class="container center-content">
+            <h2 class="section-title">A Fanesca: O Sabor da União</h2>
+            <div class="fanesca-container">
+                <div class="fanesca-image">
+                    <img src="images/fanesca-equador.webp" alt="Prato de Fanesca">
+                    <div class="fanesca-label">Unidade na Diversidade</div>
+                </div>
+                <div class="fanesca-info">
+                    <h3>Os 12 Grãos da Nação</h3>
+                    <p>Assim como os 12 apóstolos ou os jogadores em campo, cada grão representa uma província e uma herança que compõe a alma do Equador.</p>
+                    <ul class="grains-list">
+                        <li><span>1</span> Milho fresco</li>
+                        <li><span>2</span> Tremoço (Chochos)</li>
+                        <li><span>3</span> Favas</li>
+                        <li><span>4</span> Ervilhas</li>
+                        <li><span>5</span> Lentilhas</li>
+                        <li><span>6</span> Feijão branco</li>
+                        <li><span>7</span> Feijão vermelho</li>
+                        <li><span>8</span> Feijão canário</li>
+                        <li><span>9</span> Arroz</li>
+                        <li><span>10</span> Amendoim</li>
+                        <li><span>11</span> Abóbora (Zapallo)</li>
+                        <li><span>12</span> Abóbora (Sambo)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    <section id="galeria" class="section-padding bg-light">
+        <div class="container center-content">
+            <h2 class="section-title">Fragmentos do Equador</h2>
+            <div class="gallery-mosaic">
+                <div class="gallery-item large" style="background-image: url('images/galapagos.jpg');">
+                    <div class="overlay"><span>Galápagos</span></div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/torcida.jpeg');">
+                    <div class="overlay"><span>La Tri</span></div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/andes.jpg');">
+                    <div class="overlay"><span>Andes</span></div>
+                </div>
+                <div class="gallery-item wide" style="background-image: url('images/amazonia.jpg');">
+                    <div class="overlay"><span>Amazônia</span></div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/costa.jpeg');">
+                    <div class="overlay"><span>Costa</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <footer class="newsletter section-padding">
+    <div class="container center-content">
+        <div class="newsletter-icon">
+            <i class="fa-regular fa-paper-plane"></i>
+        </div>
+        <h3>Assine a Newsletter da Tri</h3>
+        <p>Receba notícias exclusivas sobre os Quatro Mundos e a jornada para 2026.</p>
+        
+        <form id="contactForm" novalidate>
+            <div class="input-group">
+                <input type="email" id="userEmail" placeholder="Seu melhor e-mail" required>
+                <span id="errorMsg" class="error-text">Por favor, insira um e-mail válido.</span>
+            </div>
+            <button type="submit" id="btnSubmit">Inscrever-se</button>
+        </form>
+
+        <div id="successBox" class="success-message">
+            <i class="fa-solid fa-circle-check"></i>
+            <h4>¡Gracias por unirte!</h4>
+            <p>Sua conexão com a Pachamama e a La Tri foi confirmada.</p>
+        </div>
+    </div>
+</footer>
+<script>
+    // Remove a intro após 6 segundos (6000ms)
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const overlay = document.getElementById('intro-overlay');
+            overlay.classList.add('fade-out');
+            
+            // Remove do DOM após a transição para não pesar
+            setTimeout(() => { overlay.remove(); }, 1000);
+        }, 6000); 
+    });
+</script>
+<script>
+    const form = document.getElementById('contactForm');
+    const emailInput = document.getElementById('userEmail');
+    const errorMsg = document.getElementById('errorMsg');
+    const successBox = document.getElementById('successBox');
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault(); // Impede o envio real para teste
+        
+        const emailValue = emailInput.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; // Regex de validação de e-mail
+
+        if (!emailPattern.test(emailValue)) {
+            // E-mail Inválido
+            emailInput.classList.add('invalid');
+            errorMsg.style.display = 'block';
+            successBox.style.display = 'none';
+        } else {
+            // E-mail Válido
+            emailInput.classList.remove('invalid');
+            errorMsg.style.display = 'none';
+            
+            // Esconde o formulário e mostra o sucesso
+            form.style.display = 'none';
+            successBox.style.display = 'block';
+            
+            console.log("E-mail capturado:", emailValue);
+            // Aqui você integraria com um serviço de e-mail (ex: Mailchimp)
+        }
+    });
+
+    // Remove o aviso de erro enquanto o usuário digita
+    emailInput.addEventListener('input', () => {
+        emailInput.classList.remove('invalid');
+        errorMsg.style.display = 'none';
+    });
+</script>
+</body>
+</html>

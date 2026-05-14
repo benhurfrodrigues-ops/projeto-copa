@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio La Tri | O Pau de Sebo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"> <style>
+        body { background: #87CEEB; overflow: hidden; font-family: sans-serif; }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100vh;
+            padding-bottom: 50px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* O Pau de Sebo */
+        .palo {
+            width: 20px;
+            height: 80vh;
+            background: linear-gradient(to bottom, #5d4037, #3e2723);
+            position: absolute;
+            bottom: 50px;
+            border-radius: 10px;
+            z-index: 1;
+        }
+
+        /* A Taça no Topo */
+        .trophy {
+            position: absolute;
+            top: 15vh;
+            font-size: 3rem;
+            color: #FFD700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            z-index: 2;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Bonecos de Palito */
+        .stickman {
+            position: absolute;
+            font-size: 2.5rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 3;
+            color: #333;
+        }
+
+        .instruction {
+            position: fixed;
+            top: 100px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #0033A0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .win-message {
+            display: none;
+            position: fixed;
+            top: 50%;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+    </style>
+</head>
+<body onclick="addStickman()">
+
+    <div class="game-container" id="gameArea">
+        <div class="instruction">Clique na tela para subir a pirâmide e alcançar a Glória!</div>
+        
+        <div class="palo"></div>
+        <div class="trophy" id="trophy"><i class="fa-solid fa-trophy"></i></div>
+        
+        </div>
+
+    <div class="win-message" id="winMsg">
+        <h1>¡CAMPEONES!</h1>
+        <p>Juntos, a La Tri alcançou o topo do mundo.</p>
+        <button onclick="location.reload()" class="cta-button" style="margin-top:20px; border:none; cursor:pointer;">Reiniciar</button>
+    </div>
+
+    <script>
+        let count = 0;
+        const maxStickmen = 10;
+        const gameArea = document.getElementById('gameArea');
+        const winMsg = document.getElementById('winMsg');
+
+        function addStickman() {
+            if (count >= maxStickmen) return;
+
+            count++;
+            const stickman = document.createElement('div');
+            stickman.className = 'stickman';
+            stickman.innerHTML = '<i class="fa-solid fa-person"></i>';
+            
+            // Lógica de Pirâmide Humana:
+            // Cada boneco fica um pouco mais acima que o anterior
+            const bottomPos = 50 + (count * 45); // Sobe 45px por clique
+            
+            // Alterna levemente para a esquerda e direita para parecer escalada
+            const xOffset = (count % 2 === 0) ? -15 : 15;
+
+            stickman.style.bottom = '0px'; // Começa do chão
+            stickman.style.left = `calc(50% + ${xOffset}px)`;
+            stickman.style.transform = 'translateX(-50%)';
+
+            gameArea.appendChild(stickman);
+
+            // Animação de subida
+            setTimeout(() => {
+                stickman.style.bottom = `${bottomPos}px`;
+                
+                // Se chegar ao último boneco, vence!
+                if (count === maxStickmen) {
+                    setTimeout(() => {
+                        winMsg.style.display = 'block';
+                    }, 600);
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
